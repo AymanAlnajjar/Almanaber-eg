@@ -34,6 +34,10 @@ class Service extends Model
         'title_ar',
         'description_en',
         'description_ar',
+        'card_summary_en',
+        'card_summary_ar',
+        'card_bullets_en',
+        'card_bullets_ar',
         'details_en',
         'details_ar',
         'icon',
@@ -52,6 +56,8 @@ class Service extends Model
     ];
 
     protected $casts = [
+        'card_bullets_en' => 'array',
+        'card_bullets_ar' => 'array',
         'meta_keywords_en' => 'array',
         'meta_keywords_ar' => 'array',
         'is_active' => 'boolean',

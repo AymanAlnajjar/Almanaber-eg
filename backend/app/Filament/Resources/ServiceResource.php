@@ -39,7 +39,17 @@ class ServiceResource extends Resource
                                     ->required()
                                     ->rows(3)
                                     ->maxLength(500)
-                                    ->helperText('Short description for cards'),
+                                    ->helperText('Used for the service listing and as the default card summary.'),
+                                Forms\Components\Textarea::make('card_summary_en')
+                                    ->label('Expanded card summary (English)')
+                                    ->rows(3)
+                                    ->maxLength(500)
+                                    ->helperText('Leave blank to use the English description.'),
+                                Forms\Components\Repeater::make('card_bullets_en')
+                                    ->label('Expanded card bullet points (English)')
+                                    ->simple(Forms\Components\TextInput::make('point')->required()->maxLength(255))
+                                    ->defaultItems(0)
+                                    ->addActionLabel('Add bullet point'),
                                 Forms\Components\RichEditor::make('details_en')
                                     ->label('Details (English)')
                                     ->required()
@@ -59,7 +69,21 @@ class ServiceResource extends Resource
                                     ->required()
                                     ->rows(3)
                                     ->maxLength(500)
-                                    ->helperText('Short description for cards'),
+                                    ->helperText('يُستخدم في قائمة الخدمات وكملخص افتراضي للبطاقة.'),
+                                Forms\Components\Textarea::make('card_summary_ar')
+                                    ->label('ملخص البطاقة الموسّعة')
+                                    ->rows(3)
+                                    ->maxLength(500)
+                                    ->extraInputAttributes(['dir' => 'rtl'])
+                                    ->helperText('اتركه فارغًا لاستخدام وصف الخدمة بالعربية.'),
+                                Forms\Components\Repeater::make('card_bullets_ar')
+                                    ->label('نقاط البطاقة الموسّعة')
+                                    ->simple(Forms\Components\TextInput::make('point')
+                                        ->required()
+                                        ->maxLength(255)
+                                        ->extraInputAttributes(['dir' => 'rtl']))
+                                    ->defaultItems(0)
+                                    ->addActionLabel('إضافة نقطة'),
                                 Forms\Components\RichEditor::make('details_ar')
                                     ->label('Details (Arabic)')
                                     ->required()

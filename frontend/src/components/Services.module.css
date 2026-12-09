@@ -1,0 +1,145 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 20rem;
+  overflow: hidden;
+  background: linear-gradient(135deg, #092754, #1a4078);
+  color: #fff;
+}
+
+.card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(9 39 84 / 28%), rgb(8 33 62 / 83%) 48%, #081f39);
+  content: "";
+}
+
+.card:focus-visible {
+  outline: 2px solid #1a4078;
+  outline-offset: 2px;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 5rem clamp(1.25rem, 3.5vw, 2.75rem) clamp(1.25rem, 3vw, 2.25rem);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: clamp(1.75rem, 3vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+}
+
+.details::before {
+  width: 2.75rem;
+  height: 2px;
+  margin-block-start: 0.75rem;
+  background: #9dc7e5;
+  content: "";
+}
+
+.summary,
+.bullets {
+  color: #edf5fd;
+  line-height: 1.65;
+}
+
+.bullets {
+  display: grid;
+  gap: 0.3rem;
+  padding-inline-start: 1.05em;
+  list-style-type: square;
+}
+
+.bullets li::marker {
+  color: #9dc7e5;
+  font-size: 0.8em;
+}
+
+.cta {
+  display: block;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid rgb(210 230 249 / 40%);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .gallery {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .card {
+    flex: 1 1 0;
+    min-height: clamp(28rem, 43vw, 35rem);
+    transition: flex-grow 420ms ease-out;
+  }
+
+  .card::before {
+    background: linear-gradient(180deg, rgb(9 39 84 / 8%) 60%, rgb(8 31 57 / 94%));
+  }
+
+  .content {
+    padding: 1rem 0.5rem 0.75rem;
+    text-align: center;
+  }
+
+  .title {
+    overflow: hidden;
+    font-size: 0.875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .details {
+    display: none;
+  }
+
+  .card:focus-visible,
+  .gallery:not(:has(.card:focus-visible)) .card:hover {
+    flex-grow: 5;
+
+    &::before {
+      background: linear-gradient(180deg, rgb(9 39 84 / 28%), rgb(8 33 62 / 83%) 48%, #081f39);
+    }
+
+    & .content {
+      padding: 4rem clamp(1.25rem, 3.5vw, 2.75rem) clamp(1.25rem, 3vw, 2.25rem);
+      text-align: start;
+    }
+
+    & .title {
+      overflow: visible;
+      font-size: clamp(1.75rem, 3vw, 2.85rem);
+      white-space: normal;
+    }
+
+    & .details {
+      display: grid;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

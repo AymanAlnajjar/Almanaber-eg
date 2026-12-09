@@ -16,13 +16,25 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+      - run: npm update @tailwindcss/postcss tailwindcss --package-lock-only --ignore-scripts
       - run: npm audit fix --package-lock-only --ignore-scripts
       - run: npm audit
-      - uses: actions/upload-artifact@v4
-        with:
-          name: frontend-release-lockfile
-          path: frontend/package-lock.json
-          if-no-files-found: error
+      - name: Record lockfile changes for review
+        if: always()
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const oldLock = JSON.parse(execFileSync('git', ['show', 'HEAD:frontend/package-lock.json'], {encoding: 'utf8'}));
+          const newLock = require('./package-lock.json');
+          for (const key of new Set([...Object.keys(oldLock.packages), ...Object.keys(newLock.packages)])) {
+            const entry = newLock.packages[key] ?? null;
+            if (JSON.stringify(entry) !== JSON.stringify(oldLock.packages[key] ?? null)) {
+              console.log('LOCKFILE_ENTRY ' + JSON.stringify([key, entry]));
+            }
+          }
+          NODE

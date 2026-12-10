@@ -7,11 +7,13 @@ use App\Filament\Resources\ServiceResource\RelationManagers;
 use App\Models\Service;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\HtmlString;
 
 class ServiceResource extends Resource
 {
@@ -94,18 +96,8 @@ class ServiceResource extends Resource
                         // Images & Settings Tab
                         Forms\Components\Tabs\Tab::make('Images & Settings')
                             ->schema([
-                                Forms\Components\FileUpload::make('icon')
-                                    ->label('Service Icon')
-                                    ->image()
-                                    ->directory('services/icons')
-                                    ->imageEditor()
-                                    ->helperText('Icon displayed on service cards'),
-                                Forms\Components\FileUpload::make('background_image')
-                                    ->label('Background Image')
-                                    ->image()
-                                    ->directory('services/backgrounds')
-                                    ->imageEditor()
-                                    ->helperText('Background image for service card'),
+                                self::serviceImage('icon', 'Service Icon', 'services/icons'),
+                                self::serviceImage('background_image', 'Background Image', 'services/backgrounds'),
                                 Forms\Components\Toggle::make('is_active')
                                     ->label('Active')
                                     ->default(true)
@@ -168,12 +160,52 @@ class ServiceResource extends Resource
             ]);
     }
 
+    private static function serviceImage(string $field, string $label, string $directory): Forms\Components\Section
+    {
+        $hasImage = fn (?Service $record): bool => filled($record?->{$field});
+        $removeField = 'remove_' . $field;
+
+        return Forms\Components\Section::make($label)
+            ->compact()
+            ->schema([
+                Forms\Components\Placeholder::make('current_' . $field)
+                    ->label('Current image')
+                    ->visible($hasImage)
+                    ->content(function (?Service $record) use ($field, $label): ?HtmlString {
+                        $file = $record?->{$field};
+                        if (blank($file)) {
+                            return null;
+                        }
+
+                        $url = preg_match('#^https?://#i', $file)
+                            ? $file
+                            : '/storage/' . preg_replace('#^(?:storage/)+#i', '', ltrim($file, '/'));
+
+                        return new HtmlString('<img src="' . e($url) . '" alt="' . e($label)
+                            . '" width="240" height="120" style="max-width:100%;height:120px;object-fit:contain;object-position:left">');
+                    }),
+                Forms\Components\FileUpload::make($field)
+                    ->label(fn (?Service $record): string => $hasImage($record) ? 'Upload replacement' : 'Upload image')
+                    ->image()
+                    ->disk('public')
+                    ->directory($directory)
+                    ->imageEditor()
+                    ->dehydrated(fn (Forms\Components\FileUpload $component, Get $get): bool =>
+                        filled($component->getState()) || (bool) $get($removeField)),
+                Forms\Components\Checkbox::make($removeField)
+                    ->label('Remove current image on save')
+                    ->visible($hasImage)
+                    ->dehydrated(false),
+            ]);
+    }
+
     public static function table(Table $table): Table
     {
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('icon')
                     ->label('Icon')
+                    ->disk('public')
                     ->square(),
                 Tables\Columns\TextColumn::make('title_en')
                     ->label('Title (EN)')

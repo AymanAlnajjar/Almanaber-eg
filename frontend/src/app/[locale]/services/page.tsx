@@ -1,6 +1,6 @@
 import { API_BASE_URL } from "@/lib/api";
-import { pageMetadata, type SiteLocale } from "@/lib/seo";
-import ServicesPageClient, { type Service } from "./ServicesPageClient";
+import { ORGANIZATION_ID, localizedUrl, pageMetadata, type SiteLocale } from "@/lib/seo";
+import ServicesPageClient, { type Service, type ServiceProject } from "./ServicesPageClient";
 
 export const dynamic = "force-dynamic";
 
@@ -22,9 +22,9 @@ export async function generateMetadata({
   });
 }
 
-async function fetchServices(): Promise<Service[] | null> {
+async function fetchList<T>(path: string): Promise<T[] | null> {
   try {
-    const response = await fetch(API_BASE_URL.replace(/\/$/, "") + "/services", {
+    const response = await fetch(`${API_BASE_URL.replace(/\/$/, "")}/${path}`, {
       cache: "no-store",
       signal: AbortSignal.timeout(8_000),
     });
@@ -36,6 +36,56 @@ async function fetchServices(): Promise<Service[] | null> {
   }
 }
 
-export default async function ServicesPage() {
-  return <ServicesPageClient services={await fetchServices()} />;
+export default async function ServicesPage({
+  params,
+}: {
+  params: Promise<{ locale: SiteLocale }>;
+}) {
+  const { locale } = await params;
+  const isAr = locale === "ar";
+  const [services, projects] = await Promise.all([
+    fetchList<Service>("services"),
+    fetchList<ServiceProject>("projects"),
+  ]);
+
+  const pageUrl = localizedUrl(locale, "/services");
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: isAr ? "الرئيسية" : "Home", item: localizedUrl(locale) },
+          { "@type": "ListItem", position: 2, name: isAr ? "خدماتنا" : "Services", item: pageUrl },
+        ],
+      },
+      ...(services && services.length > 0
+        ? [
+            {
+              "@type": "ItemList",
+              name: isAr ? "خدماتنا الهندسية" : "Engineering Services",
+              url: pageUrl,
+              itemListElement: services.map((service, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                item: {
+                  "@type": "Service",
+                  name: service[`title_${locale}`],
+                  description: service[`description_${locale}`],
+                  url: localizedUrl(locale, `/services/${service.slug || service.id}`),
+                  provider: { "@id": ORGANIZATION_ID },
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <ServicesPageClient services={services} projects={projects ?? []} />
+    </>
+  );
 }

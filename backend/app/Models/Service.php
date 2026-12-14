@@ -37,6 +37,8 @@ class Service extends Model
         'card_summary_en',
         'card_summary_ar',
         'card_bullets_en',
+        'question_en',
+        'question_ar',
         'card_bullets_ar',
         'details_en',
         'details_ar',

@@ -92,7 +92,13 @@
       "plumbing_engineering_details": "We provide comprehensive plumbing engineering services including water supply systems, drainage design, and fire protection systems. Our designs ensure efficient water management and compliance with health and safety standards.",
       "fire_safety_engineering_details": "Our fire safety engineering services focus on life safety and property protection. We design fire detection, suppression, and evacuation systems that meet international fire safety standards and local building codes.",
       "project_management_details": "Our project management services ensure successful project delivery from conception to completion. We coordinate all aspects of the project, manage timelines and budgets, and maintain quality standards throughout the construction process.",
-      "consulting_services_details": "We provide expert consulting services across all engineering disciplines. Our experienced consultants offer technical advice, feasibility studies, and strategic planning to help clients make informed decisions about their projects."
+      "consulting_services_details": "We provide expert consulting services across all engineering disciplines. Our experienced consultants offer technical advice, feasibility studies, and strategic planning to help clients make informed decisions about their projects.",
+      "page_title": "Engineering Services",
+      "scope": "Scope of work",
+      "deliverables": "Deliverables",
+      "service_projects": "{service} projects",
+      "view_service_projects": "All {service} projects",
+      "featured_project": "Featured project"
     }
   },
   {

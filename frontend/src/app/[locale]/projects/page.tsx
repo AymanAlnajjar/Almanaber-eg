@@ -42,16 +42,27 @@ async function fetchList<T>(path: string): Promise<T[] | null> {
   }
 }
 
-export default async function ProjectsPage() {
+export default async function ProjectsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string | string[] }>;
+}) {
+  const { service } = await searchParams;
   const [projects, services] = await Promise.all([
     fetchList<Project>("projects"),
     fetchList<ServiceOption>("services"),
   ]);
 
+  const serviceOptions = services?.filter((s) => s.slug) ?? [];
+  // /projects?service=<slug> opens the list pre-filtered (linked from /services).
+  const initialService =
+    typeof service === "string" && serviceOptions.some((s) => s.slug === service) ? service : "all";
+
   return (
     <ProjectsPageClient
       projects={projects}
-      services={services?.filter((service) => service.slug) ?? []}
+      services={serviceOptions}
+      initialService={initialService}
     />
   );
 }

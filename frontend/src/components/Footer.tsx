@@ -15,13 +15,12 @@ export default function Footer() {
   const { t, locale } = useLanguage();
   
   const navKeys = [
-    { key: 'nav_about', href: '/about' },
+    { key: 'nav_about', href: `/${locale}/about` },
     { key: 'nav_services', href: `/${locale}/services` },
     { key: 'nav_projects', href: `/${locale}/projects` },
     { key: 'nav_clients', href: `/${locale}/clients` },
-    { key: 'nav_news', href: `/${locale}/news` },
     { key: 'nav_blogs', href: `/${locale}/blogs` },
-    { key: 'nav_careers', href: '/careers' },
+    { key: 'nav_careers', href: `/${locale}/careers` },
   ];
 
   return (

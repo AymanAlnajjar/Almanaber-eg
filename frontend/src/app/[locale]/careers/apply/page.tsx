@@ -16,7 +16,7 @@ export async function generateMetadata({
     title: isAr ? "التقديم على وظيفة" : "Apply for a Position",
     description: isAr
       ? "قدّم طلبك للانضمام إلى فريق المنابر للاستشارات الهندسية."
-      : "Submit an application to join the AMCE team.",
+      : "Submit an application to join the Almnabr team.",
     robots: { index: false, follow: true },
   });
 }

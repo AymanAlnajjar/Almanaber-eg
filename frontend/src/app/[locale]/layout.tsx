@@ -4,7 +4,7 @@ import { LanguageProvider, type Locale } from "@/context/LanguageContext";
 import Footer from "@/components/Footer";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SITE_NAME_AR, SITE_NAME_EN, SITE_URL } from "@/lib/seo";
+import { SITE_NAME_AR, SITE_NAME_EN } from "@/lib/seo";
 
 const tajawal = Tajawal({ subsets: ["arabic", "latin"], weight: ["400", "500", "700"], display: "swap" });
 
@@ -14,7 +14,7 @@ export function generateStaticParams() {
 }
 
 // Per-locale metadata: Google now sees an Arabic title/description on /ar and an
-// English one on /en, plus valid hreflang alternates (both URLs really exist).
+// English one on /en. Each page sets its own canonical and hreflang URLs.
 export async function generateMetadata({
   params,
 }: {
@@ -28,22 +28,28 @@ export async function generateMetadata({
     ? "المنابر للاستشارات الهندسية تقدم خدمات التصميم المعماري والهندسة الإنشائية وتصميم أنظمة الميكانيكا والكهرباء والحماية من الحريق والسلامة."
     : "Almnabr Consulting Engineering provides architectural, structural, MEP, and fire and life safety engineering services.";
 
+  // Canonical and hreflang URLs are set per page (see lib/seo.ts), so a page
+  // that renders notFound() does not inherit the home page's canonical.
   return {
     title: {
       default: title,
-      template: "%s | AMCE",
+      template: isAr ? "%s | المنابر" : "%s | Almnabr",
     },
     description,
     openGraph: {
       type: "website",
       locale: isAr ? "ar_EG" : "en_US",
       alternateLocale: isAr ? "en_US" : "ar_EG",
-      url: `${SITE_URL}/${isAr ? "ar" : "en"}`,
       siteName: title,
       title,
       description,
       images: [
-        { url: "/almnabr-logo.png", width: 512, height: 512, alt: "AlMnaber Logo" },
+        {
+          url: "/almnabr-logo.png",
+          width: 512,
+          height: 512,
+          alt: "Almnabr Consulting Engineering logo",
+        },
       ],
     },
     twitter: {
@@ -51,14 +57,6 @@ export async function generateMetadata({
       title,
       description,
       images: ["/almnabr-logo.png"],
-    },
-    alternates: {
-      canonical: `${SITE_URL}/${isAr ? "ar" : "en"}`,
-      languages: {
-        ar: `${SITE_URL}/ar`,
-        en: `${SITE_URL}/en`,
-        "x-default": `${SITE_URL}/ar`,
-      },
     },
   };
 }

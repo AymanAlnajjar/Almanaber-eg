@@ -21,7 +21,7 @@ export async function generateMetadata({
     title: isAr ? "مشاريعنا" : "Engineering Projects",
     description: isAr
       ? "استعرض مجموعة من مشاريع المنابر وخبراتها في التصميم والاستشارات الهندسية."
-      : "Explore selected AMCE projects and experience across engineering design and consultancy services.",
+      : "Explore selected Almnabr projects and experience across engineering design and consultancy services.",
   });
 }
 

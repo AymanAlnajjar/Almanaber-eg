@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 
+// Starts at the final value so server-rendered HTML (what search engines and
+// AI crawlers read) shows the real number, not 0. The count-up animation only
+// runs on the client once the element scrolls into view.
 export function useCounter(target: number, duration = 2000, start: boolean = true) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(target);
 
   useEffect(() => {
     if (!start) {
-      setCount(0);
+      setCount(target);
       return;
     }
     let current = 0;
@@ -27,4 +30,4 @@ export function useCounter(target: number, duration = 2000, start: boolean = tru
   }, [target, duration, start]);
 
   return count;
-} 
+}

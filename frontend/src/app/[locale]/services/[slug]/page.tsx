@@ -49,7 +49,7 @@ export async function generateMetadata({
     (isAr ? service.description_ar : service.description_en) ||
     (isAr
       ? `خدمة ${title} من المنابر للاستشارات الهندسية.`
-      : `${title} engineering consultancy service from AMCE.`);
+      : `${title} engineering consultancy service from Almnabr.`);
 
   return pageMetadata({
     locale,

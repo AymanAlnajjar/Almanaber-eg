@@ -17,7 +17,7 @@ export async function generateMetadata({
     title: isAr ? "عملاؤنا" : "Our Clients",
     description: isAr
       ? "تعرّف على الجهات التي تعاونت مع المنابر في مشاريع وخدمات الاستشارات الهندسية."
-      : "Meet organizations that have worked with AMCE on engineering projects and consultancy services.",
+      : "Meet organizations that have worked with Almnabr on engineering projects and consultancy services.",
   });
 }
 

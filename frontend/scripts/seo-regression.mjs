@@ -29,8 +29,8 @@ const routeChecks = [
   ["src/app/[locale]/clients/page.tsx", 'path: "/clients"'],
   ["src/app/[locale]/contact/page.tsx", 'path: "/contact"'],
   ["src/app/[locale]/careers/page.tsx", 'path: "/careers"'],
-  ["src/app/[locale]/news/layout.tsx", 'path: "/news"'],
-  ["src/app/[locale]/blogs/layout.tsx", 'path: "/blogs"'],
+  ["src/app/[locale]/blogs/page.tsx", 'path: "/blogs"'],
+  ["src/app/[locale]/page.tsx", 'path: ""'],
 ];
 
 for (const [file, expected] of routeChecks) {
@@ -39,13 +39,20 @@ for (const [file, expected] of routeChecks) {
   assert.ok(source.includes(expected), file + " is missing " + expected);
 }
 
-const [newsPage, blogsPage] = await Promise.all([
-  read("src/app/[locale]/news/page.tsx"),
+const [blogsPage, localeLayout, footer, nextConfig] = await Promise.all([
   read("src/app/[locale]/blogs/page.tsx"),
+  read("src/app/[locale]/layout.tsx"),
+  read("src/components/Footer.tsx"),
+  read("next.config.ts"),
 ]);
-assert.doesNotMatch(newsPage, /^"use client"/);
 assert.doesNotMatch(blogsPage, /^"use client"/);
-assert.match(newsPage, /initialNews/);
 assert.match(blogsPage, /initialBlogs/);
+assert.match(blogsPage, /index: false/);
+// Canonicals live on each page so notFound() pages don't point at the home page.
+assert.doesNotMatch(localeLayout, /canonical:/);
+assert.doesNotMatch(footer, /href: '\/(about|careers)'/);
+assert.match(nextConfig, /\/news/);
+assert.doesNotMatch(sitemap, /\/news/);
+assert.match(jsonLd, /sameAs/);
 
 console.log("SEO source regression checks passed.");

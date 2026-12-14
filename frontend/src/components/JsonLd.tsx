@@ -28,11 +28,27 @@ export default function JsonLd() {
     },
     description:
       "Engineering consultancy providing architectural, structural, MEP, and fire and life safety design services.",
+    email: "info@Almnabr.eg",
+    telephone: "+201555410885",
     address: {
       "@type": "PostalAddress",
+      streetAddress: "EMC Building, Nasr City",
       addressLocality: "Cairo",
       addressCountry: "EG",
     },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: "+201555410885",
+      email: "info@Almnabr.eg",
+      availableLanguage: ["ar", "en"],
+    },
+    // Official profiles, matching the footer links.
+    sameAs: [
+      "https://www.facebook.com/almanabercairo",
+      "https://www.instagram.com/almanabercairo/",
+      "https://www.linkedin.com/company/almanaberconsultingengineering/",
+    ],
   };
 
   const websiteSchema = {

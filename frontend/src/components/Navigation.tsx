@@ -83,7 +83,6 @@ export default function Nav() {
                 { key: "services", href: `/${locale}/services` },
                 { key: "projects", href: `/${locale}/projects` },
                 { key: "clients", href: `/${locale}/clients` },
-                { key: "news", href: `/${locale}/news` },
                 { key: "blogs", href: `/${locale}/blogs` },
                 { key: "careers", href: `/${locale}/careers` },
               ].map((tab) => (
@@ -131,8 +130,7 @@ export default function Nav() {
                     { key: "services", href: `/${locale}/services` },
                     { key: "projects", href: `/${locale}/projects` },
                     { key: "clients", href: `/${locale}/clients` },
-                    { key: "news", href: `/${locale}/news` },
-                    { key: "blogs", href: `/${locale}/blogs` },
+                        { key: "blogs", href: `/${locale}/blogs` },
                     { key: "careers", href: `/${locale}/careers` },
                   ].map((tab) => (
                     <Link

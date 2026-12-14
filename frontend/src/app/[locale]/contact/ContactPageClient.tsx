@@ -68,7 +68,7 @@ export default function ContactPageClient() {
                 <li className="flex items-start gap-3">
                   <FiMail className="text-[#092754] mt-1 flex-shrink-0" size={20} />
                   <a
-                    href="mailto:Cairo@Almanabr.com"
+                    href="mailto:info@Almnabr.eg"
                     className="text-sm text-gray-700 hover:text-[#092754] transition-colors"
                   >
                     {t("findus", "cairo_email")}

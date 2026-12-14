@@ -21,7 +21,6 @@ type ServiceSitemapRecord = SitemapRecord & {
 
 type SitemapData = {
   projects?: SitemapRecord[];
-  news?: SitemapRecord[];
   blogs?: SitemapRecord[];
   services?: ServiceSitemapRecord[];
 };
@@ -78,7 +77,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localized("/services", { changeFrequency: "monthly", priority: 0.9 }),
     ...localized("/projects", { changeFrequency: "weekly", priority: 0.9 }),
     ...localized("/clients", { changeFrequency: "monthly", priority: 0.6 }),
-    ...localized("/news", { changeFrequency: "weekly", priority: 0.7 }),
     ...localized("/blogs", { changeFrequency: "weekly", priority: 0.7 }),
     ...localized("/careers", { changeFrequency: "weekly", priority: 0.5 }),
     ...localized("/contact", { changeFrequency: "yearly", priority: 0.6 }),
@@ -108,14 +106,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })
     );
 
-  const newsPages = (data.news ?? []).flatMap((item) =>
-    localized(`/news/${item.id}`, {
-      changeFrequency: "monthly",
-      priority: 0.6,
-      lastModified: validDate(item.updated_at || item.publish_date),
-    })
-  );
-
   const blogPages = (data.blogs ?? []).flatMap((item) =>
     localized(`/blogs/${item.id}`, {
       changeFrequency: "monthly",
@@ -128,7 +118,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticPages,
     ...servicePages,
     ...projectPages,
-    ...newsPages,
     ...blogPages,
   ];
 }

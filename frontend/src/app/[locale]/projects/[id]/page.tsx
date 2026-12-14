@@ -51,7 +51,7 @@ export async function generateMetadata({
       : project.mission_en || project.area_en) ||
     (isAr
       ? `مشروع هندسي من تنفيذ المنابر: ${title}`
-      : `Engineering project by AMCE: ${title}`);
+      : `Engineering project by Almnabr: ${title}`);
 
   return pageMetadata({
     locale,

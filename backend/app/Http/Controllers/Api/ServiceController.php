@@ -33,6 +33,7 @@ class ServiceController extends Controller
                     'details_ar' => $service->details_ar,
                     'icon' => $this->storageUrl($service->icon),
                     'background_image' => $this->storageUrl($service->background_image),
+                    'showcase_image' => $this->storageUrl($service->showcase_image),
                     'sort_order' => $service->sort_order,
                 ];
             });

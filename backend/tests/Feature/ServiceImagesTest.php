@@ -65,6 +65,26 @@ class ServiceImagesTest extends TestCase
         $this->assertSame('services/icons/current.png', $service->icon);
     }
 
+    public function test_the_homepage_showcase_image_is_uploaded_and_exposed_by_the_api(): void
+    {
+        $service = $this->createService();
+
+        Livewire::test(EditService::class, ['record' => $service->getRouteKey()])
+            ->set('data.showcase_image', [UploadedFile::fake()->image('drawing.png')])
+            ->call('save')
+            ->assertHasNoErrors()
+            ->assertSet('data.showcase_image', []);
+
+        $service->refresh();
+        $this->assertStringStartsWith('services/showcase/', $service->showcase_image);
+        Storage::disk('public')->assertExists($service->showcase_image);
+        $this->assertSame('/storage/services/backgrounds/previous.jpeg', $service->background_image);
+
+        $this->getJson('/api/services')
+            ->assertOk()
+            ->assertJsonPath('0.showcase_image', fn ($url) => str_contains($url, 'services/showcase/'));
+    }
+
     private function createService(): Service
     {
         return Service::create([

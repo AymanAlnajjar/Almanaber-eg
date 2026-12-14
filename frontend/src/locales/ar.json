@@ -46,6 +46,7 @@
     "label": "services",
     "translations": {
       "title": "خدماتنا",
+      "all_services": "جميع الخدمات",
       "subtitle": "نقدم خدمات استشارية شاملة لمساعدة عملك على النمو والنجاح",
       "architectural_design": "التصميم المعماري",
       "architectural_design_desc": "تصميم معماري إبداعي ومبتكر للمباني السكنية والتجارية",

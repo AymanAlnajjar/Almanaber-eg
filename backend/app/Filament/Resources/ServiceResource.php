@@ -98,6 +98,8 @@ class ServiceResource extends Resource
                             ->schema([
                                 self::serviceImage('icon', 'Service Icon', 'services/icons'),
                                 self::serviceImage('background_image', 'Background Image', 'services/backgrounds'),
+                                self::serviceImage('showcase_image', 'Homepage Showcase Image', 'services/showcase')
+                                    ->description('Shown beside this service in the homepage "Our Services" scroll section. An architectural drawing on a white background (landscape, about 1600×1100) works best. If empty, the background image is used.'),
                                 Forms\Components\Toggle::make('is_active')
                                     ->label('Active')
                                     ->default(true)

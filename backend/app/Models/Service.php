@@ -42,6 +42,7 @@ class Service extends Model
         'details_ar',
         'icon',
         'background_image',
+        'showcase_image',
         'is_active',
         'sort_order',
         // SEO fields

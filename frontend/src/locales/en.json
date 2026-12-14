@@ -46,6 +46,7 @@
     "label": "services",
     "translations": {
       "title": "Our Services",
+      "all_services": "All services",
       "subtitle": "We provide comprehensive consulting services to help your business grow and succeed",
       "architectural_design": "Architectural Design",
       "architectural_design_desc": "Creative and innovative architectural design for residential and commercial buildings",

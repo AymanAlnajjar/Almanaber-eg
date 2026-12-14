@@ -67,6 +67,8 @@ export function pageMetadata({
   robots,
 }: PageMetadataOptions): Metadata {
   const canonical = localizedUrl(locale, path);
+  // CMS fields can contain line breaks; snippets should be a single line.
+  description = description.replace(/\s+/g, " ").trim();
   const socialImage = absoluteUrl(image) || `${SITE_URL}/almnabr-logo.png`;
 
   return {

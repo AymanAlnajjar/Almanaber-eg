@@ -38,6 +38,16 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "50mb",
     },
   },
+  // The News section was merged into the Blog. Old news URLs redirect
+  // permanently so existing links and indexed pages land on the blog.
+  async redirects() {
+    return [
+      { source: "/:locale(ar|en)/news", destination: "/:locale/blogs", permanent: true },
+      { source: "/:locale(ar|en)/news/:path*", destination: "/:locale/blogs", permanent: true },
+      { source: "/news/:path*", destination: "/ar/blogs", permanent: true },
+      { source: "/news", destination: "/ar/blogs", permanent: true },
+    ];
+  },
   images: {
     // WebP only. AVIF encoding is 5-10x slower on CPU and this runs on a
     // single-core VPS — on-demand AVIF made images take 20-30s to appear.

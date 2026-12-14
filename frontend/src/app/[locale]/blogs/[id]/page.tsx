@@ -82,7 +82,7 @@ export default async function BlogDetailsPage({
         description={description}
         image={blog.main_image}
         publishDate={blog.publish_date}
-        author={blog.author || "AMCE"}
+        author={blog.author || "Almnabr Consulting Engineering"}
         url={url}
       />
       <BlogDetailsClient blog={blog} locale={locale} />

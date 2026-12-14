@@ -18,7 +18,7 @@ export async function generateMetadata({
     title: isAr ? "خدماتنا الهندسية" : "Engineering Services",
     description: isAr
       ? "استكشف خدمات المنابر في التصميم المعماري والهندسة الإنشائية وتصميم أنظمة الميكانيكا والكهرباء والحماية من الحريق والسلامة."
-      : "Explore AMCE services in architectural design, structural engineering, MEP design, and fire and life safety engineering.",
+      : "Explore Almnabr services in architectural design, structural engineering, MEP design, and fire and life safety engineering.",
   });
 }
 

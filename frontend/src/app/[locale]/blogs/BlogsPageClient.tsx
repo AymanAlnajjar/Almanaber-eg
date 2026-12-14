@@ -38,7 +38,7 @@ const blogCategories = [
 export default function BlogsPageClient({ initialBlogs }: { initialBlogs: BlogItem[] }) {
   const { t, locale } = useLanguage();
   const [blogItems, setBlogItems] = useState<BlogItem[]>(initialBlogs);
-  const [loading, setLoading] = useState(initialBlogs.length === 0);
+  const [loading, setLoading] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
 

@@ -15,7 +15,7 @@ export async function generateMetadata({
     title: isAr ? "إعدادات ملفات الارتباط" : "Cookie Settings",
     description: isAr
       ? "إدارة تفضيلات ملفات الارتباط لموقع المنابر."
-      : "Manage cookie preferences for the AMCE website.",
+      : "Manage cookie preferences for the Almnabr website.",
     robots: { index: false, follow: true },
   });
 }

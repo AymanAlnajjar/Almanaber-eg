@@ -1,19 +1,18 @@
 "use client";
-import { FaMapMarkerAlt, FaPhone, FaFax, FaEnvelope } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaPhone, FaEnvelope } from 'react-icons/fa';
 import { useLanguage } from '@/context/LanguageContext';
 import { useState } from 'react';
 
 interface OfficeLocationProps {
   title: string;
   address: string;
-  poBox: string;
   phone: string;
-  fax: string;
+  phoneHref: string;
   email: string;
   align: string;
 }
 
-function OfficeLocation({ title, address, poBox, phone, fax, email, align }: OfficeLocationProps) {
+function OfficeLocation({ title, address, phone, phoneHref, email, align }: OfficeLocationProps) {
   return (
     <div className={`flex flex-col gap-4 text-[#092754] ${align} mb-8`}>
       <h3 className={`text-2xl md:text-3xl font-bold mb-4 text-center md:${align} text-[#092754]`}>{title}</h3>
@@ -22,20 +21,12 @@ function OfficeLocation({ title, address, poBox, phone, fax, email, align }: Off
         <span>{address}</span>
       </div>
       <div className="flex items-start gap-2 text-lg md:text-xl mb-2">
-        <FaMapMarkerAlt className="mt-1" />
-        <span>{poBox}</span>
-      </div>
-      <div className="flex items-start gap-2 text-lg md:text-xl mb-2">
         <FaPhone className="mt-1" />
-        <span>{phone}</span>
-      </div>
-      <div className="flex items-start gap-2 text-lg md:text-xl mb-2">
-        <FaFax className="mt-1" />
-        <span>{fax}</span>
+        <a href={phoneHref} className="hover:underline">{phone}</a>
       </div>
       <div className="flex items-start gap-2 text-lg md:text-xl">
         <FaEnvelope className="mt-1" />
-        <span>{email}</span>
+        <a href={`mailto:${email}`} className="hover:underline">{email}</a>
       </div>
     </div>
   );
@@ -54,9 +45,8 @@ export default function FindUs() {
       // Real office location (Plus Code) — Dr El-Sheemy, At Taseah, Nasr City, Cairo
       coordinates: '393F+4VG Nasr City, Cairo Governorate, Egypt',
       address: t('findus', 'cairo_address'),
-      poBox: t('findus', 'cairo_po_box'),
       phone: t('findus', 'cairo_phone'),
-      fax: t('findus', 'cairo_fax'),
+      phoneHref: 'tel:+201555410885',
       email: t('findus', 'cairo_email'),
     }
   ];
@@ -125,9 +115,8 @@ export default function FindUs() {
               <OfficeLocation
                 title={locations[activeLocation].title}
                 address={locations[activeLocation].address}
-                poBox={locations[activeLocation].poBox}
                 phone={locations[activeLocation].phone}
-                fax={locations[activeLocation].fax}
+                phoneHref={locations[activeLocation].phoneHref}
                 email={locations[activeLocation].email}
                 align={align}
               />

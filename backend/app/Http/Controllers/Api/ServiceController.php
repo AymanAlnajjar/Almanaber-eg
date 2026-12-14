@@ -27,6 +27,8 @@ class ServiceController extends Controller
                     'description_ar' => $service->description_ar,
                     'card_summary_en' => $service->card_summary_en,
                     'card_summary_ar' => $service->card_summary_ar,
+                    'question_en' => $service->question_en,
+                    'question_ar' => $service->question_ar,
                     'card_bullets_en' => $service->card_bullets_en ?? [],
                     'card_bullets_ar' => $service->card_bullets_ar ?? [],
                     'details_en' => $service->details_en,

@@ -39,11 +39,19 @@ export interface ServiceOption {
   title_ar: string;
 }
 
-export default function ProjectsPageClient({ projects, services }: { projects: Project[] | null; services: ServiceOption[] }) {
+export default function ProjectsPageClient({
+  projects,
+  services,
+  initialService = 'all',
+}: {
+  projects: Project[] | null;
+  services: ServiceOption[];
+  initialService?: string;
+}) {
   const { t, locale } = useLanguage();
   const isArabic = locale === 'ar';
   const [selectedProjectType, setSelectedProjectType] = useState('all');
-  const [selectedServiceType, setSelectedServiceType] = useState('all');
+  const [selectedServiceType, setSelectedServiceType] = useState(initialService);
 
   // Localized service title for a given slug (used in filter + card labels).
   const serviceTitle = (slug: string) => {

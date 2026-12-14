@@ -47,6 +47,10 @@ class ServiceResource extends Resource
                                     ->rows(3)
                                     ->maxLength(500)
                                     ->helperText('Leave blank to use the English description.'),
+                                Forms\Components\TextInput::make('question_en')
+                                    ->label('Services page question (English)')
+                                    ->maxLength(120)
+                                    ->helperText('One short client question shown next to the service on the Services page, e.g. "Can the building be evacuated safely?"'),
                                 Forms\Components\Repeater::make('card_bullets_en')
                                     ->label('Expanded card bullet points (English)')
                                     ->simple(Forms\Components\TextInput::make('point')->required()->maxLength(255))
@@ -78,6 +82,11 @@ class ServiceResource extends Resource
                                     ->maxLength(500)
                                     ->extraInputAttributes(['dir' => 'rtl'])
                                     ->helperText('اتركه فارغًا لاستخدام وصف الخدمة بالعربية.'),
+                                Forms\Components\TextInput::make('question_ar')
+                                    ->label('سؤال صفحة الخدمات')
+                                    ->maxLength(120)
+                                    ->extraInputAttributes(['dir' => 'rtl'])
+                                    ->helperText('سؤال قصير يظهر بجانب الخدمة في صفحة الخدمات، مثل: "هل يتيح المبنى إخلاءً آمنًا؟"'),
                                 Forms\Components\Repeater::make('card_bullets_ar')
                                     ->label('نقاط البطاقة الموسّعة')
                                     ->simple(Forms\Components\TextInput::make('point')

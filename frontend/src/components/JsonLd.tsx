@@ -107,32 +107,6 @@ export function ArticleJsonLd({
   );
 }
 
-export function ServiceJsonLd({
-  name,
-  description,
-  image,
-  url,
-}: {
-  name: string;
-  description: string;
-  image?: string | null;
-  url: string;
-}) {
-  return (
-    <JsonLdScript
-      data={{
-        "@context": "https://schema.org",
-        "@type": "Service",
-        name,
-        description,
-        ...(image ? { image } : {}),
-        url,
-        provider: { "@id": ORGANIZATION_ID },
-      }}
-    />
-  );
-}
-
 export function ProjectJsonLd({
   name,
   description,

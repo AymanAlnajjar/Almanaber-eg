@@ -1,22 +1,17 @@
 /* Homepage "Our services": numbered list beside a drawing-sheet visual.
-   Wide screens without reduced motion: the section pins while the visitor
-   scrolls and each scroll step advances to the next service. */
+   Wide screens: hovering (or focusing) a service shows it in the sheet.
+   Clicking opens that service on the services page. */
 
 .section {
   --navy: #092754;
   --navy-2: #1a4078;
   --line: rgb(9 39 84 / 22%);
-  --nav-h: 5rem;
   position: relative;
   background: #fff;
   color: var(--navy);
 }
 
-.track {
-  position: relative;
-}
-
-.sticky {
+.wrap {
   display: flex;
   align-items: center;
   padding: 5rem 1rem;
@@ -371,7 +366,7 @@
 /* ---------- wide screens: two columns ---------- */
 
 @media (min-width: 1024px) {
-  .sticky {
+  .wrap {
     padding: 4rem 2rem;
   }
 
@@ -427,41 +422,6 @@
   }
 }
 
-/* ---------- pinned scroll mode ---------- */
-
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .track[data-pinned] {
-    /* one viewport for the pinned frame + one scroll step per service */
-    height: calc(100vh + var(--count) * 45vh);
-  }
-
-  .track[data-pinned] .sticky {
-    position: sticky;
-    top: var(--nav-h);
-    height: calc(100vh - var(--nav-h));
-    padding-block: 1.5rem;
-  }
-
-  .track[data-pinned] .heading {
-    margin-block-end: 1rem;
-  }
-
-  .track[data-pinned] .visualCol {
-    min-height: 0;
-    max-height: 100%;
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 760px) {
-  .track[data-pinned] .link {
-    padding-block: 0.7rem;
-  }
-
-  .track[data-pinned] .heading {
-    font-size: 2.5rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .item::after,
   .panel,
@@ -473,11 +433,5 @@
 
   .panel {
     transform: none;
-  }
-}
-
-@media (min-width: 1536px) {
-  .section {
-    --nav-h: 6rem;
   }
 }

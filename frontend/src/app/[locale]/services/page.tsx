@@ -72,7 +72,7 @@ export default async function ServicesPage({
                   "@type": "Service",
                   name: service[`title_${locale}`],
                   description: service[`description_${locale}`],
-                  url: localizedUrl(locale, `/services/${service.slug || service.id}`),
+                  url: `${pageUrl}#${service.slug || service.id}`,
                   provider: { "@id": ORGANIZATION_ID },
                 },
               })),

@@ -182,10 +182,6 @@ export default function ServicesPageClient({
                                 </ul>
                               </>
                             )}
-                            <Link href={`/${locale}/services/${key}`} className={styles.cta}>
-                              {t("services", "service_details")}
-                              <Arrow rtl={rtl} />
-                            </Link>
                           </div>
 
                           {image && (

@@ -66,7 +66,6 @@
       "infrastructure_services_desc": "تصميم وتطوير شبكات المرافق والبنية التحتية للمشاريع الكبيرة",
       "learn_more": "تعرف على المزيد",
       "our_services": "خدماتنا",
-      "service_details": "تفاصيل الخدمة",
       "related_projects": "المشاريع ذات الصلة",
       "related_projects_desc": "استكشف المشاريع التي طبقنا فيها هذه الخدمة",
       "view_all_projects": "عرض جميع المشاريع",
@@ -659,13 +658,6 @@
       "published_date": "تاريخ النشر",
       "author": "الكاتب",
       "read_time": "وقت القراءة"
-    }
-  },
-  {
-    "label": "service_details",
-    "translations": {
-      "back_to_services": "العودة إلى الخدمات",
-      "service_overview": "نظرة عامة على الخدمة"
     }
   }
 ]

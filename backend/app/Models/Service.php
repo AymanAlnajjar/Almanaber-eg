@@ -9,7 +9,8 @@ class Service extends Model
 {
     /**
      * Auto-generate a unique English slug from the title when none is set.
-     * The slug is the SEO URL (/services/{slug}) and the value projects use
+     * The slug is the service anchor on the services page (/services#{slug},
+     * old /services/{slug} URLs redirect there) and the value projects use
      * to link to this service.
      */
     protected static function booted(): void

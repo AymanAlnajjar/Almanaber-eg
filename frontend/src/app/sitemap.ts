@@ -15,14 +15,9 @@ type SitemapRecord = {
   publish_date?: string | null;
 };
 
-type ServiceSitemapRecord = SitemapRecord & {
-  slug_en?: string | null;
-};
-
 type SitemapData = {
   projects?: SitemapRecord[];
   blogs?: SitemapRecord[];
-  services?: ServiceSitemapRecord[];
 };
 
 function validDate(value?: string | null): Date | undefined {
@@ -94,18 +89,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  const servicePages = (data.services ?? [])
-    .filter((service): service is ServiceSitemapRecord & { slug_en: string } =>
-      Boolean(service.slug_en)
-    )
-    .flatMap((service) =>
-      localized(`/services/${service.slug_en}`, {
-        changeFrequency: "monthly",
-        priority: 0.8,
-        lastModified: validDate(service.updated_at),
-      })
-    );
-
   const blogPages = (data.blogs ?? []).flatMap((item) =>
     localized(`/blogs/${item.id}`, {
       changeFrequency: "monthly",
@@ -116,7 +99,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticPages,
-    ...servicePages,
     ...projectPages,
     ...blogPages,
   ];

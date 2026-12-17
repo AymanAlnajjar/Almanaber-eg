@@ -46,6 +46,10 @@ const nextConfig: NextConfig = {
       { source: "/:locale(ar|en)/news/:path*", destination: "/:locale/blogs", permanent: true },
       { source: "/news/:path*", destination: "/ar/blogs", permanent: true },
       { source: "/news", destination: "/ar/blogs", permanent: true },
+      // Services no longer have their own pages: every service lives in the
+      // /services accordion. Old service URLs land there with it opened.
+      { source: "/:locale(ar|en)/services/:slug", destination: "/:locale/services#:slug", permanent: true },
+      { source: "/services/:slug", destination: "/ar/services#:slug", permanent: true },
     ];
   },
   images: {

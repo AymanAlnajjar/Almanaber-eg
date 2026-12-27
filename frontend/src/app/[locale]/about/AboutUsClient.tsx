@@ -8,6 +8,7 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { useEffect, useState } from "react";
+import AboutOpening, { type AboutStat } from "@/components/AboutOpening";
 import Partners from "@/components/Partners";
 
 // --- Interfaces ---
@@ -115,6 +116,7 @@ export interface AboutInitialData {
   awards: Award[];
   leadershipTeam: TeamMember[];
   partners: Partner[];
+  stats: AboutStat[];
   retryClient: boolean;
 }
 
@@ -135,6 +137,7 @@ export default function AboutUsClient({
     initialData.leadershipTeam
   );
   const [partners, setPartners] = useState<Partner[]>(initialData.partners);
+  const [stats, setStats] = useState<AboutStat[]>(initialData.stats);
   const [loading, setLoading] = useState(initialData.retryClient);
 
   useEffect(() => {
@@ -147,7 +150,8 @@ export default function AboutUsClient({
       fetch(`${API}/awards`).then(r => r.ok ? r.json() : []).catch(() => []),
       fetch(`${API}/team-members`).then(r => r.ok ? r.json() : []).catch(() => []),
       fetch(`${API}/partners`).then(r => r.ok ? r.json() : []).catch(() => []),
-    ]).then(([settingsData, valuesData, awardsData, teamData, partnersData]) => {
+      fetch(`${API}/stats`).then(r => r.ok ? r.json() : []).catch(() => []),
+    ]).then(([settingsData, valuesData, awardsData, teamData, partnersData, statsData]) => {
       setSettings(settingsData);
       // Guard every list against a non-array API response — mapping over a
       // non-array would throw and blank the page (SEO audit §3.1, item 4).
@@ -155,6 +159,7 @@ export default function AboutUsClient({
       setAwards(Array.isArray(awardsData) ? awardsData : []);
       setLeadershipTeam(Array.isArray(teamData) ? teamData : []);
       setPartners(Array.isArray(partnersData) ? partnersData : []);
+      setStats(Array.isArray(statsData) ? statsData : []);
     }).finally(() => setLoading(false));
   }, [initialData.retryClient]);
 
@@ -174,33 +179,15 @@ export default function AboutUsClient({
     link.click();
   };
 
-  const heroImage = settings?.hero_background_image || '/placeholder.svg';
-
   return (
     <div className="min-h-screen bg-white">
 
-      {/* Hero Section */}
-      <section className="relative h-[70vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={heroImage}
-            alt="AlMnabr Consulting Building"
-            fill
-            className="object-cover"
-            priority
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-black bg-opacity-50"></div>
-        </div>
-        <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            {s("hero_title_en", "hero_title_ar", "about", "hero_title")}
-          </h1>
-          <p className="text-xl md:text-2xl font-light">
-            {s("hero_subtitle_en", "hero_subtitle_ar", "about", "hero_subtitle")}
-          </p>
-        </div>
-      </section>
+      {/* Opening: company video, headline and figures */}
+      <AboutOpening
+        title={s("hero_title_en", "hero_title_ar", "about", "hero_title")}
+        subtitle={s("hero_subtitle_en", "hero_subtitle_ar", "about", "hero_subtitle")}
+        stats={stats}
+      />
 
       {/* Who We Are Section */}
       <section className="py-20 px-4">

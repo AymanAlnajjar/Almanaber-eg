@@ -1,4 +1,5 @@
 import { pageMetadata, type SiteLocale } from "@/lib/seo";
+import type { AboutStat } from "@/components/AboutOpening";
 import AboutUsClient, {
   type AboutInitialData,
   type AboutPageSettings,
@@ -46,12 +47,13 @@ async function fetchJson<T>(
 }
 
 async function getAboutData(): Promise<AboutInitialData> {
-  const [settings, values, awards, team, partners] = await Promise.all([
+  const [settings, values, awards, team, partners, stats] = await Promise.all([
     fetchJson<AboutPageSettings | null>("about-page", null),
     fetchJson<Value[]>("values", []),
     fetchJson<Award[]>("awards", []),
     fetchJson<TeamMember[]>("team-members", []),
     fetchJson<Partner[]>("partners", []),
+    fetchJson<AboutStat[]>("stats", []),
   ]);
 
   return {
@@ -60,8 +62,14 @@ async function getAboutData(): Promise<AboutInitialData> {
     awards: Array.isArray(awards.data) ? awards.data : [],
     leadershipTeam: Array.isArray(team.data) ? team.data : [],
     partners: Array.isArray(partners.data) ? partners.data : [],
+    stats: Array.isArray(stats.data) ? stats.data : [],
     retryClient:
-      !settings.ok || !values.ok || !awards.ok || !team.ok || !partners.ok,
+      !settings.ok ||
+      !values.ok ||
+      !awards.ok ||
+      !team.ok ||
+      !partners.ok ||
+      !stats.ok,
   };
 }
 

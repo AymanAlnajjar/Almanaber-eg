@@ -133,9 +133,8 @@ function Figure({
 
   return (
     <div className={styles.figure}>
-      {/* data-final reserves the full width, so nothing shifts while counting */}
       <span className={styles.value} data-final={format(stat.value)}>
-        {format(count)}
+        <span className={styles.count}>{format(count)}</span>
       </span>
       <span className={styles.label}>{label.trim()}</span>
     </div>

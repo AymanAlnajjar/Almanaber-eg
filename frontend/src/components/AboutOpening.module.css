@@ -83,7 +83,7 @@
 /* ---------- figures: one row across the full width ---------- */
 
 .numbers {
-  padding-top: clamp(72px, 13svh, 140px);
+  padding-top: clamp(56px, 10svh, 104px);
 }
 
 .numbersTitle {
@@ -92,16 +92,17 @@
   line-height: 1.2;
 }
 
-/* The size below lets three figures fill the row; more than three wrap. */
+/* Equal columns; extra figures wrap to a new row. */
 .figures {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 48px 0;
-  margin-top: clamp(40px, 7svh, 72px);
+  gap: 40px 0;
+  margin-top: clamp(28px, 5svh, 48px);
 }
 
 .figure {
+  flex: 1 1 0;
+  min-width: max-content;
   border-inline-start: 1px solid var(--navy);
   padding-inline-start: clamp(16px, 1.9vw, 28px);
 }
@@ -110,11 +111,11 @@
   position: relative;
   display: block;
   padding-top: 0.06em;
-  font-size: min(11.2vw, 144px);
+  font-size: clamp(52px, 6vw, 84px);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.035em;
-  line-height: 0.86;
+  line-height: 0.9;
   white-space: nowrap;
 }
 
@@ -132,8 +133,8 @@
 
 .label {
   display: block;
-  margin-top: 22px;
-  font-size: clamp(19px, 1.7vw, 24px);
+  margin-top: 14px;
+  font-size: clamp(18px, 1.5vw, 21px);
   line-height: 1.5;
 }
 
@@ -155,7 +156,7 @@
   }
 
   .value {
-    font-size: 166px;
+    font-size: 96px;
   }
 }
 
@@ -187,20 +188,18 @@
   }
 
   .numbers {
-    padding-top: 64px;
+    padding-top: 56px;
   }
+}
 
+/* Three figures no longer fit side by side. */
+@media (max-width: 600px) {
   .figures {
     flex-direction: column;
-    margin-top: 36px;
+    gap: 32px;
   }
 
   .value {
-    font-size: 27vw;
-  }
-
-  .label {
-    margin-top: 14px;
-    font-size: 20px;
+    font-size: 60px;
   }
 }

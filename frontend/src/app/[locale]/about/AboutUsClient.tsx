@@ -146,20 +146,21 @@ export default function AboutUsClient({
     const API = process.env.NEXT_PUBLIC_API_URL;
     Promise.all([
       fetch(`${API}/about-page`).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch(`${API}/values`).then(r => r.ok ? r.json() : []).catch(() => []),
-      fetch(`${API}/awards`).then(r => r.ok ? r.json() : []).catch(() => []),
-      fetch(`${API}/team-members`).then(r => r.ok ? r.json() : []).catch(() => []),
-      fetch(`${API}/partners`).then(r => r.ok ? r.json() : []).catch(() => []),
-      fetch(`${API}/stats`).then(r => r.ok ? r.json() : []).catch(() => []),
+      fetch(`${API}/values`).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${API}/awards`).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${API}/team-members`).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${API}/partners`).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${API}/stats`).then(r => r.ok ? r.json() : null).catch(() => null),
     ]).then(([settingsData, valuesData, awardsData, teamData, partnersData, statsData]) => {
-      setSettings(settingsData);
-      // Guard every list against a non-array API response — mapping over a
-      // non-array would throw and blank the page (SEO audit §3.1, item 4).
-      setValues(Array.isArray(valuesData) ? valuesData : []);
-      setAwards(Array.isArray(awardsData) ? awardsData : []);
-      setLeadershipTeam(Array.isArray(teamData) ? teamData : []);
-      setPartners(Array.isArray(partnersData) ? partnersData : []);
-      setStats(Array.isArray(statsData) ? statsData : []);
+      // A failed retry must not replace what the server already rendered, so
+      // only good answers are used. Lists must be arrays: mapping over anything
+      // else would throw and blank the page (SEO audit §3.1, item 4).
+      if (settingsData) setSettings(settingsData);
+      if (Array.isArray(valuesData)) setValues(valuesData);
+      if (Array.isArray(awardsData)) setAwards(awardsData);
+      if (Array.isArray(teamData)) setLeadershipTeam(teamData);
+      if (Array.isArray(partnersData)) setPartners(partnersData);
+      if (Array.isArray(statsData)) setStats(statsData);
     }).finally(() => setLoading(false));
   }, [initialData.retryClient]);
 

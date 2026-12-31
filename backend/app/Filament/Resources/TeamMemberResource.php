@@ -26,6 +26,13 @@ class TeamMemberResource extends Resource
     {
         return $form
             ->schema([
+                Forms\Components\Select::make('team_group')
+                    ->label('Group')
+                    ->options(TeamMember::GROUPS)
+                    ->required()
+                    ->native(false)
+                    ->helperText('Where this person appears in the team section of the About page')
+                    ->columnSpanFull(),
                 Forms\Components\Tabs::make('Team Member Details')
                     ->tabs([
                         Forms\Components\Tabs\Tab::make('English')
@@ -65,13 +72,16 @@ class TeamMemberResource extends Resource
                                     ->image()
                                     ->directory('team-members')
                                     ->imageEditor()
-                                    ->required(),
+                                    ->imageEditorAspectRatios([null, '4:5'])
+                                    ->helperText('Optional. Upright photos (4:5) fit best; without one, a plain figure is shown'),
                                 Forms\Components\TextInput::make('email')
                                     ->label('Email')
+                                    ->helperText('For internal use, not shown on the website')
                                     ->email()
                                     ->maxLength(255),
                                 Forms\Components\TextInput::make('phone')
                                     ->label('Phone')
+                                    ->helperText('For internal use, not shown on the website')
                                     ->tel()
                                     ->maxLength(255),
                                 Forms\Components\TextInput::make('linkedin')
@@ -113,6 +123,12 @@ class TeamMemberResource extends Resource
                     ->label('Name (AR)')
                     ->searchable()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('team_group')
+                    ->label('Group')
+                    ->badge()
+                    ->formatStateUsing(fn (string $state): string => TeamMember::GROUPS[$state] ?? $state)
+                    ->placeholder('Not set')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('position_en')
                     ->label('Position (EN)')
                     ->searchable(),
@@ -125,6 +141,9 @@ class TeamMemberResource extends Resource
             ])
             ->defaultSort('sort_order', 'asc')
             ->filters([
+                Tables\Filters\SelectFilter::make('team_group')
+                    ->label('Group')
+                    ->options(TeamMember::GROUPS),
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Active Status')
                     ->placeholder('All members')

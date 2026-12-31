@@ -1,15 +1,12 @@
 "use client";
 import { useLanguage } from "@/context/LanguageContext";
-import Image from "next/image";
 import Link from "next/link";
 import { HiDownload, HiStar, HiBadgeCheck, HiEmojiHappy, HiLightBulb, HiHand, HiUsers, HiEye, HiTrendingUp, HiShieldCheck, HiGlobe } from "react-icons/hi";
 import { HiTrophy } from "react-icons/hi2";
-import Slider from 'react-slick';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
 import { useEffect, useState } from "react";
 import AboutOpening, { type AboutStat } from "@/components/AboutOpening";
 import Partners from "@/components/Partners";
+import TeamSection, { type TeamMember } from "@/components/TeamSection";
 
 // --- Interfaces ---
 
@@ -57,21 +54,6 @@ export interface Award {
   description_ar: string;
   icon: string | null;
   icon_color: string;
-  sort_order: number;
-}
-
-export interface TeamMember {
-  id: number;
-  name_en: string;
-  name_ar: string;
-  position_en: string;
-  position_ar: string;
-  bio_en: string | null;
-  bio_ar: string | null;
-  image: string;
-  email: string | null;
-  phone: string | null;
-  linkedin: string | null;
   sort_order: number;
 }
 
@@ -126,7 +108,6 @@ export default function AboutUsClient({
   initialData: AboutInitialData;
 }) {
   const { t, locale } = useLanguage();
-  const isRTL = locale === "ar";
 
   const [settings, setSettings] = useState<AboutPageSettings | null>(
     initialData.settings
@@ -282,93 +263,11 @@ export default function AboutUsClient({
       </section>
       )}
 
-      {/* Our Leadership Section — hidden entirely when there's no content (SEO audit) */}
-      {leadershipTeam.length > 0 && (
-      <section className="py-20">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-[#092754] mb-8">
-              {s("leadership_title_en", "leadership_title_ar", "about", "our_leadership_title")}
-            </h2>
-            <div className="w-24 h-1 bg-[#092754] mx-auto mb-8"></div>
-          </div>
-          {loading ? (
-            <div className="text-center py-12">
-              <p className="text-[#092754] text-lg">Loading team members...</p>
-            </div>
-          ) : leadershipTeam.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-[#092754] text-lg">No team members available</p>
-            </div>
-          ) : (
-            <div className="relative leadership-slider-container">
-              <Slider
-                dots={true}
-                infinite={true}
-                speed={500}
-                slidesToShow={4}
-                slidesToScroll={1}
-                autoplay={true}
-                autoplaySpeed={4000}
-                pauseOnHover={true}
-                rtl={isRTL}
-                responsive={[
-                  { breakpoint: 1280, settings: { slidesToShow: 4, slidesToScroll: 1 } },
-                  { breakpoint: 1024, settings: { slidesToShow: 3, slidesToScroll: 1 } },
-                  { breakpoint: 768,  settings: { slidesToShow: 2, slidesToScroll: 1 } },
-                  { breakpoint: 480,  settings: { slidesToShow: 1, slidesToScroll: 1 } },
-                ]}
-                className="py-6 leadership-slider"
-              >
-                {leadershipTeam.map((member) => (
-                  <div key={member.id} className="px-4">
-                    <div className="text-center group">
-                      <div className="relative mb-6 overflow-hidden rounded-lg shadow-lg">
-                        <Image
-                          src={member.image || '/leadership-placeholder.svg'}
-                          alt={isRTL ? member.name_ar : member.name_en}
-                          width={300}
-                          height={300}
-                          sizes="(max-width: 768px) 80vw, 300px"
-                          className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      </div>
-                      <h3 className="text-xl font-bold text-[#092754] mb-2">
-                        {isRTL ? member.name_ar : member.name_en}
-                      </h3>
-                      <p className="text-gray-600">
-                        {isRTL ? member.position_ar : member.position_en}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </Slider>
-            </div>
-          )}
-        </div>
-        <style>{`
-          .leadership-slider-container .slick-prev,
-          .leadership-slider-container .slick-next {
-            color: #092754 !important; top: 50% !important;
-            transform: translateY(-50%) !important; width: 40px !important;
-            height: 40px !important; background: rgba(9, 39, 84, 0.9) !important;
-            border-radius: 50% !important; box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
-            z-index: 10 !important;
-          }
-          .leadership-slider-container .slick-prev:before,
-          .leadership-slider-container .slick-next:before {
-            color: white !important; font-size: 18px !important; font-weight: bold !important;
-          }
-          .leadership-slider-container .slick-next { right: 20px !important; }
-          .leadership-slider-container .slick-prev { left: 20px !important; }
-          [dir="rtl"] .leadership-slider-container .slick-next { left: 20px !important; right: auto !important; }
-          [dir="rtl"] .leadership-slider-container .slick-prev { right: 20px !important; left: auto !important; }
-          .leadership-slider-container .slick-dots { bottom: -50px !important; }
-          .leadership-slider-container .slick-dots li button:before { color: #092754 !important; font-size: 12px !important; }
-          .leadership-slider-container .slick-dots li.slick-active button:before { color: #092754 !important; }
-        `}</style>
-      </section>
-      )}
+      {/* Team section, sorted by the group set in the admin panel */}
+      <TeamSection
+        title={s("leadership_title_en", "leadership_title_ar", "about", "our_leadership_title")}
+        members={leadershipTeam}
+      />
 
       {/* Awards and Achievements Section — hidden entirely when there's no content (SEO audit) */}
       {awards.length > 0 && (

@@ -16,22 +16,7 @@ class TeamMemberController extends Controller
         $teamMembers = TeamMember::where('is_active', true)
             ->orderBy('sort_order', 'asc')
             ->get()
-            ->map(function ($member) {
-                return [
-                    'id' => $member->id,
-                    'name_en' => $member->name_en,
-                    'name_ar' => $member->name_ar,
-                    'position_en' => $member->position_en,
-                    'position_ar' => $member->position_ar,
-                    'bio_en' => $member->bio_en,
-                    'bio_ar' => $member->bio_ar,
-                    'image' => $this->storageUrl($member->image),
-                    'email' => $member->email,
-                    'phone' => $member->phone,
-                    'linkedin' => $member->linkedin,
-                    'sort_order' => $member->sort_order,
-                ];
-            });
+            ->map(fn (TeamMember $member) => $this->publicData($member));
 
         return response()->json($teamMembers);
     }
@@ -47,8 +32,17 @@ class TeamMemberController extends Controller
             return response()->json(['message' => 'Team member not found'], 404);
         }
 
-        return response()->json([
+        return response()->json($this->publicData($member));
+    }
+
+    /**
+     * Email and phone stay in the admin panel; the website never shows them.
+     */
+    private function publicData(TeamMember $member): array
+    {
+        return [
             'id' => $member->id,
+            'group' => $member->team_group,
             'name_en' => $member->name_en,
             'name_ar' => $member->name_ar,
             'position_en' => $member->position_en,
@@ -56,10 +50,8 @@ class TeamMemberController extends Controller
             'bio_en' => $member->bio_en,
             'bio_ar' => $member->bio_ar,
             'image' => $this->storageUrl($member->image),
-            'email' => $member->email,
-            'phone' => $member->phone,
             'linkedin' => $member->linkedin,
             'sort_order' => $member->sort_order,
-        ]);
+        ];
     }
 }

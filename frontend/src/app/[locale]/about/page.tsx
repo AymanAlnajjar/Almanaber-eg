@@ -1,11 +1,11 @@
 import { pageMetadata, type SiteLocale } from "@/lib/seo";
 import type { AboutStat } from "@/components/AboutOpening";
+import type { TeamMember } from "@/components/TeamSection";
 import AboutUsClient, {
   type AboutInitialData,
   type AboutPageSettings,
   type Award,
   type Partner,
-  type TeamMember,
   type Value,
 } from "./AboutUsClient";
 

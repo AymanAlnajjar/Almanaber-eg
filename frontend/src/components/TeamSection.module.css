@@ -1,0 +1,220 @@
+.team {
+  --navy: #092754;
+  --nav: 80px;
+
+  padding: clamp(56px, 9svh, 96px) 0 clamp(72px, 12svh, 120px);
+  background: #fff;
+  color: var(--navy);
+}
+
+.wrap {
+  width: min(1200px, 100% - 80px);
+  margin: 0 auto;
+}
+
+.title {
+  margin-bottom: clamp(28px, 4.5svh, 44px);
+  font-size: clamp(30px, 2.9vw, 44px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 29fr) minmax(0, 71fr);
+  gap: clamp(32px, 4vw, 60px);
+}
+
+/* ---------- one person ---------- */
+
+.person {
+  min-width: 0;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #e9eef5;
+  color: #a9b8cd;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.photo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.name {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  margin-top: 2px;
+  color: #46597a;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* ---------- Head and CEO ---------- */
+
+.top {
+  padding: clamp(24px, 2.6vw, 36px);
+  background: var(--navy);
+  color: #fff;
+}
+
+/* Stays in view beside a long list of managers and leads. */
+.topList {
+  position: sticky;
+  top: calc(var(--nav) + 24px);
+  display: grid;
+  gap: 26px;
+}
+
+.top .photo {
+  width: min(100%, 144px);
+  background: #1d3c68;
+  color: #5b78a3;
+}
+
+.top .name {
+  margin-top: 14px;
+  font-size: 24px;
+}
+
+.top .role {
+  color: #c7d5ea;
+  font-size: 18px;
+}
+
+.bio {
+  margin-top: 10px;
+  color: #dfe7f3;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.alone .topList {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* ---------- technical managers and team leads ---------- */
+
+.side {
+  display: grid;
+  align-content: space-between;
+  gap: clamp(44px, 6.5svh, 64px);
+  min-width: 0;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.groupTitle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--navy);
+  opacity: 0.45;
+}
+
+.groupList {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 32px clamp(14px, 1.6vw, 22px);
+}
+
+/* ---------- screen sizes (the site menu is taller from 1536px) ---------- */
+
+@media (min-width: 1536px) {
+  .team {
+    --nav: 96px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .wrap {
+    width: 1360px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .groupList {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .topList {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .top {
+    padding: 24px 20px;
+  }
+
+  .topList,
+  .alone .topList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .top .person {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .top .name {
+    margin-top: 0;
+    font-size: 22px;
+  }
+
+  .groupList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px 12px;
+  }
+
+  .name {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+
+  .role {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+}
